@@ -18,10 +18,11 @@
     <h1>Sorteio Narrativo</h1>
     <div class="topbar-actions">
       <button id="btnHistorico" class="icon-btn" title="Histórico">🕓</button>
-      <button id="btnConfig" class="icon-btn" title="Configurar categorias">⚙️</button>
+      <button id="btnNivel" class="icon-btn" title="Nível de complexidade">🎚️</button>
     </div>
   </div>
   <div class="date-line" id="dateLine"></div>
+  <div class="level-line" id="levelLine"></div>
 </header>
 
 <main id="app">
@@ -56,15 +57,14 @@
 
 </main>
 
-<!-- Modal de configuração de categorias -->
-<div id="modalConfig" class="modal hidden">
+<!-- Modal de nível de complexidade -->
+<div id="modalNivel" class="modal hidden">
   <div class="modal-card">
-    <h2>Categorias no sorteio diário</h2>
-    <p class="modal-hint">Escolha quais das 20 categorias entram no sorteio de hoje.</p>
-    <div id="configList" class="config-list"></div>
+    <h2>Nível de complexidade</h2>
+    <p class="modal-hint">Mais elementos = história mais complexa. Escolha o nível e depois sorteie de novo.</p>
+    <div id="nivelList" class="nivel-list"></div>
     <div class="modal-actions">
-      <button id="btnConfigTodas" class="btn-secondary">Marcar todas</button>
-      <button id="btnConfigFechar" class="btn-primary">Salvar e fechar</button>
+      <button id="btnNivelFechar" class="btn-primary">Salvar e fechar</button>
     </div>
   </div>
 </div>

@@ -4,6 +4,17 @@
   const STORAGE_KEY = "sn_state_v1";
   const HISTORY_LIMIT = 60;
 
+  // 5 níveis de complexidade — cada um acumula os elementos do nível anterior,
+  // do essencial (cena mínima) até o conjunto completo (as 20 categorias).
+  const NIVEIS = [
+    { n: 1, titulo: "Essencial", ids: ["Palco", "Ator", "Catalisador"] },
+    { n: 2, titulo: "Conflito básico", ids: ["Palco", "Ator", "Catalisador", "Reves", "Vinculo"] },
+    { n: 3, titulo: "Textura narrativa", ids: ["Palco", "Ator", "Catalisador", "Reves", "Vinculo", "Lente", "Artefato", "Segredo"] },
+    { n: 4, titulo: "Profundidade", ids: ["Palco", "Ator", "Catalisador", "Reves", "Vinculo", "Lente", "Artefato", "Segredo", "Moral", "Ferida", "Sombra", "Limite"] },
+    { n: 5, titulo: "Completo", ids: ["Palco", "Ator", "Catalisador", "Reves", "Vinculo", "Lente", "Artefato", "Segredo", "Moral", "Ferida", "Sombra", "Limite", "Tabu", "Paradigma", "Sentido", "Voz", "Estopim", "Consequencia", "Dadiva", "PontoDeVirada"] }
+  ];
+  const NIVEL_PADRAO = 2;
+
   let DADOS = null;          // { categorias: [{id, nome, itens:[100 strings]}] }
   let state = null;          // persisted state (decks, config, current, history)
 
@@ -14,9 +25,14 @@
     let raw = null;
     try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) {}
     if (raw) {
-      try { return JSON.parse(raw); } catch (e) {}
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed.config) parsed.config = {};
+        if (!parsed.config.nivel) parsed.config.nivel = NIVEL_PADRAO;
+        return parsed;
+      } catch (e) {}
     }
-    return { decks: {}, config: { enabled: null }, current: null, history: [] };
+    return { decks: {}, config: { nivel: NIVEL_PADRAO }, current: null, history: [] };
   }
 
   function saveState() {
@@ -41,12 +57,12 @@
     return state.decks[catId].pop();
   }
 
-  // ---------- Config de categorias ativas ----------
+  // ---------- Nível ativo ----------
+  function nivelAtual() {
+    return NIVEIS.find(n => n.n === state.config.nivel) || NIVEIS[NIVEL_PADRAO - 1];
+  }
   function enabledCategoryIds() {
-    if (!state.config.enabled) {
-      return DADOS.categorias.map(c => c.id);
-    }
-    return state.config.enabled;
+    return nivelAtual().ids;
   }
 
   // ---------- Sorteio ----------
@@ -63,15 +79,6 @@
     saveState();
     renderCards();
     showToast("Prompt sorteado!");
-  }
-
-  function rerollCategoria(catId) {
-    const cat = DADOS.categorias.find(c => c.id === catId);
-    const idx = drawFromDeck(catId, cat.itens.length);
-    if (!state.current) state.current = { data: new Date().toISOString(), itens: {} };
-    state.current.itens[catId] = idx;
-    saveState();
-    renderCards();
   }
 
   function pushHistory(entry) {
@@ -105,21 +112,13 @@
       card.className = "card" + (has ? "" : " empty");
       card.innerHTML = `
         <div class="card-label">${catNome(id)}</div>
-        <div class="card-value">${has ? catTexto(id, itens[id]) : "Toque em «Sortear»"}</div>
+        <div class="card-value">${has ? catTexto(id, itens[id]) : "Toque em «Sortear o prompt de hoje»"}</div>
         <button class="card-info" title="O que é isso?">ⓘ</button>
-        ${has ? '<button class="card-reroll" title="Sortear de novo">↻</button>' : ""}
       `;
       card.querySelector(".card-info").addEventListener("click", (ev) => {
         ev.stopPropagation();
         abrirInfo(id, has ? itens[id] : null);
       });
-      if (has) {
-        card.querySelector(".card-reroll").addEventListener("click", (ev) => {
-          ev.stopPropagation();
-          rerollCategoria(id);
-        });
-        card.addEventListener("click", () => rerollCategoria(id));
-      }
       grid.appendChild(card);
     });
   }
@@ -128,6 +127,11 @@
     const now = new Date();
     const fmt = now.toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "long", year: "numeric" });
     el("dateLine").textContent = fmt.charAt(0).toUpperCase() + fmt.slice(1);
+  }
+
+  function renderLevelLine() {
+    const nv = nivelAtual();
+    el("levelLine").textContent = `Nível ${nv.n}/5 · ${nv.titulo} · ${nv.ids.length} elementos`;
   }
 
   // ---------- Prompt para IA generativa ----------
@@ -164,28 +168,45 @@ Formato da resposta: um parágrafo simples de exemplo + uma lista curta de 1 lin
     el("modalInfo").classList.remove("hidden");
   }
 
-  // ---------- Config modal ----------
-  function abrirConfig() {
-    const list = el("configList");
-    list.innerHTML = "";
-    const enabled = new Set(enabledCategoryIds());
-    DADOS.categorias.forEach(cat => {
-      const row = document.createElement("label");
-      row.className = "config-item";
-      row.innerHTML = `<input type="checkbox" data-id="${cat.id}" ${enabled.has(cat.id) ? "checked" : ""}> ${cat.nome}`;
-      list.appendChild(row);
-    });
-    el("modalConfig").classList.remove("hidden");
+  // ---------- Modal de nível ----------
+  let nivelPendente = null;
+
+  function abrirNivel() {
+    nivelPendente = state.config.nivel;
+    renderNivelList();
+    el("modalNivel").classList.remove("hidden");
   }
 
-  function salvarConfig() {
-    const checks = el("configList").querySelectorAll("input[type=checkbox]");
-    const chosen = [];
-    checks.forEach(c => { if (c.checked) chosen.push(c.dataset.id); });
-    state.config.enabled = chosen.length ? chosen : null;
+  function renderNivelList() {
+    const list = el("nivelList");
+    list.innerHTML = "";
+    NIVEIS.forEach(nv => {
+      const nomes = nv.ids.map(id => catNome(id)).join(", ");
+      const item = document.createElement("div");
+      item.className = "nivel-item" + (nv.n === nivelPendente ? " selecionado" : "");
+      item.innerHTML = `
+        <div class="nivel-titulo"><span>Nível ${nv.n} — ${nv.titulo}</span><span class="nivel-count">${nv.ids.length} elementos</span></div>
+        <div class="nivel-categorias">${nomes}</div>
+      `;
+      item.addEventListener("click", () => {
+        nivelPendente = nv.n;
+        renderNivelList();
+      });
+      list.appendChild(item);
+    });
+  }
+
+  function salvarNivel() {
+    const mudou = state.config.nivel !== nivelPendente;
+    state.config.nivel = nivelPendente;
+    if (mudou) {
+      state.current = null; // o conjunto anterior não corresponde mais ao nível escolhido
+    }
     saveState();
     renderCards();
-    el("modalConfig").classList.add("hidden");
+    renderLevelLine();
+    el("modalNivel").classList.add("hidden");
+    if (mudou) showToast("Nível alterado — sorteie o prompt novamente.");
   }
 
   // ---------- Histórico ----------
@@ -283,11 +304,8 @@ Formato da resposta: um parágrafo simples de exemplo + uma lista curta de 1 lin
   // ---------- Bind ----------
   function bindEvents() {
     el("btnSortearTudo").addEventListener("click", sortearTudo);
-    el("btnConfig").addEventListener("click", abrirConfig);
-    el("btnConfigFechar").addEventListener("click", salvarConfig);
-    el("btnConfigTodas").addEventListener("click", () => {
-      el("configList").querySelectorAll("input[type=checkbox]").forEach(c => c.checked = true);
-    });
+    el("btnNivel").addEventListener("click", abrirNivel);
+    el("btnNivelFechar").addEventListener("click", salvarNivel);
     el("btnHistorico").addEventListener("click", abrirHistorico);
     el("btnHistoricoFechar").addEventListener("click", () => el("modalHistorico").classList.add("hidden"));
     el("btnInfoFechar").addEventListener("click", () => el("modalInfo").classList.add("hidden"));
@@ -300,7 +318,7 @@ Formato da resposta: um parágrafo simples de exemplo + uma lista curta de 1 lin
     el("btnTimerReset").addEventListener("click", resetTimer);
     el("timerSelect").addEventListener("change", resetTimer);
 
-    [el("modalConfig"), el("modalHistorico"), el("modalInfo"), el("modalPromptIA")].forEach(modal => {
+    [el("modalNivel"), el("modalHistorico"), el("modalInfo"), el("modalPromptIA")].forEach(modal => {
       modal.addEventListener("click", (ev) => { if (ev.target === modal) modal.classList.add("hidden"); });
     });
   }
@@ -318,6 +336,7 @@ Formato da resposta: um parágrafo simples de exemplo + uma lista curta de 1 lin
       return;
     }
     state = loadState();
+    renderLevelLine();
     renderCards();
 
     if ("serviceWorker" in navigator) {

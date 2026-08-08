@@ -32,6 +32,9 @@
       <button id="btnTimer" class="btn-secondary">⏱️ Timer de escrita</button>
       <button id="btnExportar" class="btn-secondary">⬇️ Exportar</button>
     </div>
+    <div class="controls-sub">
+      <button id="btnPromptIA" class="btn-secondary">🤖 Gerar prompt de exemplo (IA)</button>
+    </div>
   </section>
 
   <section id="cardsGrid" class="cards-grid"></section>
@@ -62,6 +65,31 @@
     <div class="modal-actions">
       <button id="btnConfigTodas" class="btn-secondary">Marcar todas</button>
       <button id="btnConfigFechar" class="btn-primary">Salvar e fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal do prompt para IA generativa -->
+<div id="modalPromptIA" class="modal hidden">
+  <div class="modal-card">
+    <h2>Prompt para IA generativa</h2>
+    <p class="modal-hint">Cole isto em qualquer IA de texto (Claude, ChatGPT etc.) pra ver um exemplo bem simples de como esses elementos podem virar uma cena.</p>
+    <textarea id="promptIATexto" class="prompt-ia-textarea" readonly></textarea>
+    <div class="modal-actions">
+      <button id="btnPromptIACopiar" class="btn-secondary">📋 Copiar</button>
+      <button id="btnPromptIAFechar" class="btn-primary">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de explicação da categoria/elemento -->
+<div id="modalInfo" class="modal hidden">
+  <div class="modal-card">
+    <h2 id="infoTitulo">Categoria</h2>
+    <p class="modal-hint" id="infoDescricao"></p>
+    <div class="info-item-box" id="infoItemBox"></div>
+    <div class="modal-actions">
+      <button id="btnInfoFechar" class="btn-primary">Entendi</button>
     </div>
   </div>
 </div>

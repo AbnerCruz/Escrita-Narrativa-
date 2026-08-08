@@ -104,7 +104,8 @@
     "Convento",
     "Mosteiro",
     "Oráculo"
-   ]
+   ],
+   "descricao": "O conceito geográfico ou atmosférico do cenário — onde e em que condições a história acontece."
   },
   {
    "id": "Ator",
@@ -210,7 +211,8 @@
     "Renegado",
     "Iniciado",
     "Escolhido"
-   ]
+   ],
+   "descricao": "O arquétipo primordial do personagem — o papel essencial que ele ocupa na história."
   },
   {
    "id": "Catalisador",
@@ -316,7 +318,8 @@
     "Insurreição",
     "Emancipação",
     "Ascendência"
-   ]
+   ],
+   "descricao": "O objetivo, ambição ou vetor da trama — o que move o personagem para frente."
   },
   {
    "id": "Reves",
@@ -422,7 +425,8 @@
     "Espoliação",
     "Usurpação",
     "Sabotagem interna"
-   ]
+   ],
+   "descricao": "A complicação, obstáculo ou tragédia iminente — o que ameaça o objetivo do personagem."
   },
   {
    "id": "Lente",
@@ -528,7 +532,8 @@
     "Estoico",
     "Existencial",
     "Niilista"
-   ]
+   ],
+   "descricao": "O tom ou atmosfera da narrativa — a cor emocional com que a história é contada."
   },
   {
    "id": "Moral",
@@ -634,7 +639,8 @@
     "Pecado original",
     "Graça imerecida",
     "Justiça cega"
-   ]
+   ],
+   "descricao": "O tema ou lição — a ideia central que a história defende ou questiona."
   },
   {
    "id": "Vinculo",
@@ -740,7 +746,8 @@
     "Cúmplices de silêncio",
     "Herdeiros rivais",
     "Filhos de pais diferentes"
-   ]
+   ],
+   "descricao": "As relações interpessoais em jogo — o tipo de laço entre os personagens."
   },
   {
    "id": "Ferida",
@@ -846,7 +853,8 @@
     "Necessidade de ser amado",
     "Recusa de ajuda",
     "Recusa de mudança"
-   ]
+   ],
+   "descricao": "O conflito interno ou falha trágica — a dor ou defeito que o personagem carrega."
   },
   {
    "id": "Artefato",
@@ -952,7 +960,8 @@
     "Olho de vidro",
     "Dente",
     "Garra"
-   ]
+   ],
+   "descricao": "O objeto de poder ou foco — algo físico que concentra significado na trama."
   },
   {
    "id": "Limite",
@@ -1058,7 +1067,8 @@
     "Portal instável",
     "Feitiço se rompendo",
     "Poder se esgotando"
-   ]
+   ],
+   "descricao": "O fator de urgência ou escassez de tempo — o que aperta o relógio da história."
   },
   {
    "id": "Segredo",
@@ -1164,7 +1174,8 @@
     "Mundo paralelo oculto",
     "Verdade cósmica",
     "Origem do universo"
-   ]
+   ],
+   "descricao": "O elemento oculto ou revelação contida — o que ainda não foi dito."
   },
   {
    "id": "Sombra",
@@ -1270,7 +1281,8 @@
     "Esquecimento total",
     "Nada absoluto",
     "Antagonista interior"
-   ]
+   ],
+   "descricao": "A natureza abstrata do antagonista — a força ou princípio que se opõe ao protagonista."
   },
   {
    "id": "Tabu",
@@ -1376,7 +1388,8 @@
     "Vender a relíquia da família",
     "Abandonar a missão divina",
     "Questionar a lei sagrada"
-   ]
+   ],
+   "descricao": "A proibição inquebrável ou dogma — a linha que não pode ser cruzada nesse mundo."
   },
   {
    "id": "Paradigma",
@@ -1482,7 +1495,8 @@
     "Luz com consciência própria",
     "Tempo não linear",
     "Causalidade invertida"
-   ]
+   ],
+   "descricao": "A regra natural, física ou mágica que rege esse universo ficcional."
   },
   {
    "id": "Sentido",
@@ -1588,7 +1602,8 @@
     "Som de ondas",
     "Textura de areia",
     "Sensação de queda"
-   ]
+   ],
+   "descricao": "O foco sensorial primário da narrativa — por qual sentido o leitor vai experimentar a cena."
   },
   {
    "id": "Voz",
@@ -1694,7 +1709,8 @@
     "Narrador apaixonado",
     "Narrador distante no tempo",
     "Narrador simultâneo"
-   ]
+   ],
+   "descricao": "A perspectiva narrativa — quem conta a história e de que lugar."
   },
   {
    "id": "Estopim",
@@ -1800,7 +1816,8 @@
     "Uma traição do mentor",
     "Uma morte do mentor",
     "Um último pedido"
-   ]
+   ],
+   "descricao": "A natureza do incidente incitante — o evento que dá início à trama."
   },
   {
    "id": "Consequencia",
@@ -1906,7 +1923,8 @@
     "Preço da cura",
     "Preço da ressurreição",
     "Preço da imortalidade"
-   ]
+   ],
+   "descricao": "O custo final ou sacrifício exigido pela resolução da história."
   },
   {
    "id": "Dadiva",
@@ -2012,7 +2030,8 @@
     "Poder de escolha",
     "Autonomia plena",
     "Felicidade"
-   ]
+   ],
+   "descricao": "A recompensa material ou espiritual conquistada ao final da jornada."
   },
   {
    "id": "PontoDeVirada",
@@ -2118,7 +2137,8 @@
     "Herói descobre que é o vilão original",
     "Espelho mostra outro futuro",
     "Última palavra muda tudo"
-   ]
+   ],
+   "descricao": "A natureza da reviravolta final — como a história vira do avesso perto do fim."
   }
  ]
 }

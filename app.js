@@ -88,6 +88,10 @@
     const c = DADOS.categorias.find(c => c.id === id);
     return c && c.itens[idx] !== undefined ? c.itens[idx] : "—";
   }
+  function catDescricao(id) {
+    const c = DADOS.categorias.find(c => c.id === id);
+    return c && c.descricao ? c.descricao : "";
+  }
 
   function renderCards() {
     const grid = el("cardsGrid");
@@ -102,8 +106,13 @@
       card.innerHTML = `
         <div class="card-label">${catNome(id)}</div>
         <div class="card-value">${has ? catTexto(id, itens[id]) : "Toque em «Sortear»"}</div>
+        <button class="card-info" title="O que é isso?">ⓘ</button>
         ${has ? '<button class="card-reroll" title="Sortear de novo">↻</button>' : ""}
       `;
+      card.querySelector(".card-info").addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        abrirInfo(id, has ? itens[id] : null);
+      });
       if (has) {
         card.querySelector(".card-reroll").addEventListener("click", (ev) => {
           ev.stopPropagation();
@@ -119,6 +128,40 @@
     const now = new Date();
     const fmt = now.toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "long", year: "numeric" });
     el("dateLine").textContent = fmt.charAt(0).toUpperCase() + fmt.slice(1);
+  }
+
+  // ---------- Prompt para IA generativa ----------
+  function gerarPromptIA() {
+    if (!state.current) { showToast("Sorteie um prompt primeiro."); return; }
+    const linhas = Object.keys(state.current.itens)
+      .map(id => `- ${catNome(id)} (${catDescricao(id)}): ${catTexto(id, state.current.itens[id])}`)
+      .join("\n");
+
+    const texto = `Você vai me ajudar a entender como usar os elementos narrativos abaixo, que sorteei para praticar escrita criativa.
+
+Escreva um EXEMPLO ULTRA SIMPLIFICADO — um mini-resumo de no máximo 150 palavras, em linguagem simples e direta, tipo "esboço de ideia" — mostrando como esses elementos poderiam se combinar numa história curta. Não escreva a história final nem em prosa elaborada: o objetivo é só me mostrar visualmente como cada elemento pode encaixar, pra eu ter um ponto de partida antes de escrever com minhas próprias palavras.
+
+Elementos sorteados:
+${linhas}
+
+Formato da resposta: um parágrafo simples de exemplo + uma lista curta de 1 linha por elemento explicando onde ele apareceu no exemplo.`;
+
+    el("promptIATexto").value = texto;
+    el("modalPromptIA").classList.remove("hidden");
+  }
+
+  // ---------- Modal de explicação ----------
+  function abrirInfo(catId, idx) {
+    el("infoTitulo").textContent = catNome(catId);
+    el("infoDescricao").textContent = catDescricao(catId);
+    const box = el("infoItemBox");
+    if (idx !== null && idx !== undefined) {
+      box.innerHTML = `<div class="info-item-label">Elemento sorteado</div><div>${catTexto(catId, idx)} — use esta palavra como inspiração dentro do que a categoria representa (acima), sem regra fixa de como aplicá-la.</div>`;
+      box.classList.remove("hidden");
+    } else {
+      box.innerHTML = `<div class="info-item-label">Nenhum elemento sorteado ainda</div><div>Toque em «Sortear o prompt de hoje» para ver o que sai aqui.</div>`;
+    }
+    el("modalInfo").classList.remove("hidden");
   }
 
   // ---------- Config modal ----------
@@ -247,13 +290,17 @@
     });
     el("btnHistorico").addEventListener("click", abrirHistorico);
     el("btnHistoricoFechar").addEventListener("click", () => el("modalHistorico").classList.add("hidden"));
+    el("btnInfoFechar").addEventListener("click", () => el("modalInfo").classList.add("hidden"));
     el("btnExportar").addEventListener("click", exportarTexto);
+    el("btnPromptIA").addEventListener("click", gerarPromptIA);
+    el("btnPromptIACopiar").addEventListener("click", () => copiarParaClipboard(el("promptIATexto").value));
+    el("btnPromptIAFechar").addEventListener("click", () => el("modalPromptIA").classList.add("hidden"));
     el("btnTimer").addEventListener("click", toggleTimerBox);
     el("btnTimerStart").addEventListener("click", startTimer);
     el("btnTimerReset").addEventListener("click", resetTimer);
     el("timerSelect").addEventListener("change", resetTimer);
 
-    [el("modalConfig"), el("modalHistorico")].forEach(modal => {
+    [el("modalConfig"), el("modalHistorico"), el("modalInfo"), el("modalPromptIA")].forEach(modal => {
       modal.addEventListener("click", (ev) => { if (ev.target === modal) modal.classList.add("hidden"); });
     });
   }

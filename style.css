@@ -129,6 +129,46 @@ main{ max-width: 720px; margin: 0 auto; padding: 16px; }
 }
 .card-reroll:active{ transform: rotate(90deg); }
 
+.card-info{
+  position:absolute; top:10px; right:38px;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  background:none; border:none; cursor:pointer;
+  padding: 4px;
+  line-height: 1;
+}
+.card-info:active{ transform: scale(0.85); }
+
+.info-item-box{
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 4px;
+  font-size: 0.98rem;
+}
+.info-item-box .info-item-label{
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.prompt-ia-textarea{
+  width: 100%;
+  min-height: 220px;
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  resize: vertical;
+}
+
 .timer-box{
   margin-top: 20px;
   background: var(--bg-elev);

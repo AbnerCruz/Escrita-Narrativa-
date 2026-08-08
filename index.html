@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sorteio Narrativo — Prática de Escrita</title>
+<meta name="description" content="Sorteio diário de 20 elementos narrativos para prática de escrita criativa.">
+<meta name="theme-color" content="#14121a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <h1>Sorteio Narrativo</h1>
+    <div class="topbar-actions">
+      <button id="btnHistorico" class="icon-btn" title="Histórico">🕓</button>
+      <button id="btnConfig" class="icon-btn" title="Configurar categorias">⚙️</button>
+    </div>
+  </div>
+  <div class="date-line" id="dateLine"></div>
+</header>
+
+<main id="app">
+
+  <section class="controls">
+    <button id="btnSortearTudo" class="btn-primary">🎲 Sortear o prompt de hoje</button>
+    <div class="controls-sub">
+      <button id="btnTimer" class="btn-secondary">⏱️ Timer de escrita</button>
+      <button id="btnExportar" class="btn-secondary">⬇️ Exportar</button>
+    </div>
+  </section>
+
+  <section id="cardsGrid" class="cards-grid"></section>
+
+  <section id="timerBox" class="timer-box hidden">
+    <div class="timer-display" id="timerDisplay">10:00</div>
+    <div class="timer-actions">
+      <select id="timerSelect">
+        <option value="300">5 min</option>
+        <option value="600" selected>10 min</option>
+        <option value="900">15 min</option>
+        <option value="1200">20 min</option>
+        <option value="1800">30 min</option>
+      </select>
+      <button id="btnTimerStart" class="btn-secondary">Iniciar</button>
+      <button id="btnTimerReset" class="btn-secondary">Reiniciar</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- Modal de configuração de categorias -->
+<div id="modalConfig" class="modal hidden">
+  <div class="modal-card">
+    <h2>Categorias no sorteio diário</h2>
+    <p class="modal-hint">Escolha quais das 20 categorias entram no sorteio de hoje.</p>
+    <div id="configList" class="config-list"></div>
+    <div class="modal-actions">
+      <button id="btnConfigTodas" class="btn-secondary">Marcar todas</button>
+      <button id="btnConfigFechar" class="btn-primary">Salvar e fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de histórico -->
+<div id="modalHistorico" class="modal hidden">
+  <div class="modal-card">
+    <h2>Histórico de sorteios</h2>
+    <div id="historicoList" class="historico-list"></div>
+    <div class="modal-actions">
+      <button id="btnHistoricoFechar" class="btn-primary">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
